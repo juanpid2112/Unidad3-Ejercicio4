@@ -3,6 +3,7 @@ package com.programacion4.unidad3ej4.feature.producto.services.impl.domain;
 import org.springframework.stereotype.Service;
 
 import com.programacion4.unidad3ej4.config.exceptions.BadRequestException;
+import com.programacion4.unidad3ej4.utils.StringCapitalize;
 import com.programacion4.unidad3ej4.feature.producto.dtos.request.ProductoCreateRequestDto;
 import com.programacion4.unidad3ej4.feature.producto.dtos.response.ProductoResponseDto;
 import com.programacion4.unidad3ej4.feature.producto.mappers.ProductoMapper;
@@ -25,9 +26,13 @@ public class ProductoCreateService implements IProductoCreateService {
     @Override
     public ProductoResponseDto create(ProductoCreateRequestDto dto) {
 
+        dto.setNombre(StringCapitalize.capitalize(dto.getNombre()));
+
         if (productoExistByNameService.existByName(dto.getNombre())) {
             throw new BadRequestException("El nombre del producto ya existe");
         }
+
+        dto.setDescripcion(StringCapitalize.capitalize(dto.getDescripcion()));
 
         Producto productoAGuardar = ProductoMapper.toEntity(dto, null);
         
