@@ -5,12 +5,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import com.programacion4.unidad3ej4.feature.producto.models.Producto;
-import com.programacion4.unidad3ej4.feature.producto.models.Categoria;
 import com.programacion4.unidad3ej4.feature.producto.repositories.IProductoRepository;
-import com.programacion4.unidad3ej4.feature.producto.repositories.ICategoriaRepository;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Random;
 
 @Configuration
@@ -26,24 +22,12 @@ public class ProductoDataLoader {
     };
 
     @Bean
-    public CommandLineRunner cargarDatos(IProductoRepository productoRepository, 
-                                        ICategoriaRepository categoriaRepository) {
+    public CommandLineRunner cargarDatos(IProductoRepository productoRepository) {
         return args -> {
             // 1. Verificamos si ya hay datos
-            if (productoRepository.count() > 0 || categoriaRepository.count() > 0) {
+            if (productoRepository.count() > 0) {
                 return;
             }
-
-            // 2. Crear y guardar Categorías
-            List<Categoria> categoriasSubidas = new ArrayList<>();
-            String[] nombresCategorias = {"Cat 1", "Cat 2", "Cat 3"};
-            
-            for (String nombreCat : nombresCategorias) {
-                Categoria cat = new Categoria();
-                cat.setNombre(nombreCat);
-                categoriasSubidas.add(categoriaRepository.save(cat));
-            }
-
             // 3. Crear Productos Aleatorios
             Random random = new Random();
             int cantidad = 5 + random.nextInt(6); // Entre 5 y 10 productos
@@ -62,10 +46,6 @@ public class ProductoDataLoader {
                 
                 producto.setStock(10 + random.nextInt(91));
                 producto.setEstaEliminado(false);
-
-                // Asignar una categoría aleatoria de las que acabamos de crear
-                Categoria catAsignada = categoriasSubidas.get(random.nextInt(categoriasSubidas.size()));
-                producto.setCategoria(catAsignada);
 
                 productoRepository.save(producto);
             }

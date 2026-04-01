@@ -6,19 +6,17 @@ import java.util.stream.StreamSupport;
 import com.programacion4.unidad3ej4.feature.producto.dtos.request.ProductoCreateRequestDto;
 import com.programacion4.unidad3ej4.feature.producto.dtos.request.ProductoUpdateRequestDto;
 import com.programacion4.unidad3ej4.feature.producto.dtos.response.ProductoResponseDto;
-import com.programacion4.unidad3ej4.feature.producto.models.Categoria;
 import com.programacion4.unidad3ej4.feature.producto.models.Producto;
 
 public class ProductoMapper {
     
-    public static Producto toEntity(ProductoCreateRequestDto dto, Categoria categoria) {
+    public static Producto toEntity(ProductoCreateRequestDto dto) {
         return Producto.builder()
                 .nombre(dto.getNombre())
                 .codigo(dto.getCodigo())
                 .descripcion(dto.getDescripcion())
                 .precio(dto.getPrecio())
                 .stock(dto.getStock())
-                .categoria(categoria)
                 .build();
     }
 
@@ -30,7 +28,6 @@ public class ProductoMapper {
                 .descripcion(producto.getDescripcion())
                 .precio(producto.getPrecio())
                 .stock(producto.getStock())
-                .categoria(CategoriaMapper.toDto(producto.getCategoria()))
                 .build();
     }
 
@@ -48,7 +45,6 @@ public class ProductoMapper {
                 .descripcion(dto.getDescripcion())
                 .precio(dto.getPrecio())
                 .stock(dto.getStock())
-                .categoria(producto.getCategoria())
                 .estaEliminado(producto.isEstaEliminado())
                 .build();
     }
@@ -61,7 +57,6 @@ public class ProductoMapper {
                 .descripcion(producto.getDescripcion())
                 .precio(dto.getPrecio() != null ? dto.getPrecio() : producto.getPrecio())
                 .stock(dto.getStock() != null ? dto.getStock() : producto.getStock())
-                .categoria(producto.getCategoria())
                 .estaEliminado(producto.isEstaEliminado())
                 .build();
     }

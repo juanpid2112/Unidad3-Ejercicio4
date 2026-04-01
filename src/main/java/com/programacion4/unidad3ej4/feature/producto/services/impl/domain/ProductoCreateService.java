@@ -34,7 +34,7 @@ public class ProductoCreateService implements IProductoCreateService {
 
         dto.setDescripcion(StringCapitalize.capitalize(dto.getDescripcion()));
 
-        Producto productoAGuardar = ProductoMapper.toEntity(dto, null);
+        Producto productoAGuardar = ProductoMapper.toEntity(dto);
         
         Producto productoGuardado = productoRepository.save(productoAGuardar);
 
