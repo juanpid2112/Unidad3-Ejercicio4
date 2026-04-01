@@ -8,7 +8,7 @@ import com.programacion4.unidad3ej4.feature.producto.repositories.IProductoRepos
 import com.programacion4.unidad3ej4.feature.producto.services.interfaces.commons.IProductoFindByIdService;
 
 import lombok.AllArgsConstructor;
-
+import java.util.Optional;
 @Service
 @AllArgsConstructor
 public class ProductoFindByIdService implements IProductoFindByIdService {
@@ -17,6 +17,13 @@ public class ProductoFindByIdService implements IProductoFindByIdService {
 
     @Override
     public Producto execute(Long id) {
-        return productoRepository.findById(id).orElseThrow(() -> new NotFoundException("Producto no encontrado"));
+
+        Optional<Producto> producto = productoRepository.findByIdAndEstaEliminadoFalse(id);
+
+        if (producto.isEmpty()) {
+            throw new NotFoundException("Producto no encontrado");
+        }
+
+        return producto.get();
     }
 }
