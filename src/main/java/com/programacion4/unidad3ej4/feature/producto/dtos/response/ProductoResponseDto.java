@@ -22,4 +22,6 @@ public class ProductoResponseDto {
     private Double precio;
 
     private Integer stock;
+
+    private CategoriaResponseDTO categoria;
 }

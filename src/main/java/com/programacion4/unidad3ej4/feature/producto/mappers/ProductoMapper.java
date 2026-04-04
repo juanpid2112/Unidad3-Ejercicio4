@@ -7,16 +7,18 @@ import com.programacion4.unidad3ej4.feature.producto.dtos.request.ProductoCreate
 import com.programacion4.unidad3ej4.feature.producto.dtos.request.ProductoUpdateRequestDto;
 import com.programacion4.unidad3ej4.feature.producto.dtos.response.ProductoResponseDto;
 import com.programacion4.unidad3ej4.feature.producto.models.Producto;
+import com.programacion4.unidad3ej4.feature.producto.models.Categoria;
 
 public class ProductoMapper {
     
-    public static Producto toEntity(ProductoCreateRequestDto dto) {
+    public static Producto toEntity(ProductoCreateRequestDto dto, Categoria categoria) {
         return Producto.builder()
                 .nombre(dto.getNombre())
                 .codigo(dto.getCodigo())
                 .descripcion(dto.getDescripcion())
                 .precio(dto.getPrecio())
                 .stock(dto.getStock())
+                .categoria(categoria)
                 .build();
     }
 
@@ -28,6 +30,7 @@ public class ProductoMapper {
                 .descripcion(producto.getDescripcion())
                 .precio(producto.getPrecio())
                 .stock(producto.getStock())
+                .categoria(CategoriaMapper.toDto(producto.getCategoria()))
                 .build();
     }
 
@@ -37,7 +40,7 @@ public class ProductoMapper {
                 .toList();
     }
 
-    public static Producto toUpdateEntity(ProductoUpdateRequestDto dto, Producto producto) {
+    public static Producto toUpdateEntity(ProductoUpdateRequestDto dto, Producto producto, Categoria categoria) {
         return Producto.builder()
                 .id(producto.getId())
                 .nombre(dto.getNombre())
@@ -46,10 +49,11 @@ public class ProductoMapper {
                 .precio(dto.getPrecio())
                 .stock(dto.getStock())
                 .estaEliminado(producto.isEstaEliminado())
+                .categoria(categoria)
                 .build();
     }
 
-    public static Producto toPatchEntity(ProductoUpdateRequestDto dto, Producto producto) {
+    public static Producto toPatchEntity(ProductoUpdateRequestDto dto, Producto producto, Categoria categoria) {
         return Producto.builder()
                 .id(producto.getId())
                 .nombre(producto.getNombre())
@@ -57,6 +61,7 @@ public class ProductoMapper {
                 .descripcion(producto.getDescripcion())
                 .precio(dto.getPrecio() != null ? dto.getPrecio() : producto.getPrecio())
                 .stock(dto.getStock() != null ? dto.getStock() : producto.getStock())
+                .categoria(categoria.equals(null) ? producto.getCategoria() : categoria)
                 .estaEliminado(producto.isEstaEliminado())
                 .build();
     }

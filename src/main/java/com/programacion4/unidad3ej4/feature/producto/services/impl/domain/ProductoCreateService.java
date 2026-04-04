@@ -8,7 +8,9 @@ import com.programacion4.unidad3ej4.feature.producto.dtos.request.ProductoCreate
 import com.programacion4.unidad3ej4.feature.producto.dtos.response.ProductoResponseDto;
 import com.programacion4.unidad3ej4.feature.producto.mappers.ProductoMapper;
 import com.programacion4.unidad3ej4.feature.producto.models.Producto;
+import com.programacion4.unidad3ej4.feature.producto.models.Categoria;
 import com.programacion4.unidad3ej4.feature.producto.repositories.IProductoRepository;
+import com.programacion4.unidad3ej4.feature.producto.services.interfaces.commons.ICategoriaFindByIdService;
 import com.programacion4.unidad3ej4.feature.producto.services.interfaces.commons.IProductoExistByNameService;
 import com.programacion4.unidad3ej4.feature.producto.services.interfaces.domain.IProductoCreateService;
 
@@ -23,6 +25,8 @@ public class ProductoCreateService implements IProductoCreateService {
 
     private final IProductoRepository productoRepository;
 
+    private final ICategoriaFindByIdService categoriaFindByIdService;
+
     @Override
     public ProductoResponseDto create(ProductoCreateRequestDto dto) {
 
@@ -34,7 +38,9 @@ public class ProductoCreateService implements IProductoCreateService {
 
         dto.setDescripcion(StringCapitalize.capitalize(dto.getDescripcion()));
 
-        Producto productoAGuardar = ProductoMapper.toEntity(dto);
+        Categoria categoria = categoriaFindByIdService.execute(dto.getCategoriaId());
+
+        Producto productoAGuardar = ProductoMapper.toEntity(dto, categoria);
         
         Producto productoGuardado = productoRepository.save(productoAGuardar);
 

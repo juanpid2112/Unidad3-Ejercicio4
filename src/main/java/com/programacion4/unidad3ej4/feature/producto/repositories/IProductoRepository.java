@@ -13,5 +13,7 @@ public interface IProductoRepository extends CrudRepository<Producto, Long> {
     boolean existsByNombre(String nombre);
 
     Optional<Producto> findByIdAndEstaEliminadoFalse(Long id);
+
+    Iterable<Producto> findAllByEstaEliminadoFalse();
     
 }

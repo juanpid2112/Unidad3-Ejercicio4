@@ -18,6 +18,6 @@ public class ProductoListService implements IProductoListService {
 
     @Override
     public List<ProductoResponseDto> list() {
-        return ProductoMapper.toResponseDtoList(productoRepository.findAll());
+        return ProductoMapper.toResponseDtoList(productoRepository.findAllByEstaEliminadoFalse());
     }
 }

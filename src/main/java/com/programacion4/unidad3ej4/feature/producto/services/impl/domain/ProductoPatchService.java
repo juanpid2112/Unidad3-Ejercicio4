@@ -8,6 +8,7 @@ import com.programacion4.unidad3ej4.feature.producto.repositories.IProductoRepos
 import com.programacion4.unidad3ej4.feature.producto.mappers.ProductoMapper;
 import com.programacion4.unidad3ej4.feature.producto.dtos.request.ProductoUpdateRequestDto;
 import com.programacion4.unidad3ej4.feature.producto.dtos.response.ProductoResponseDto;
+import com.programacion4.unidad3ej4.feature.producto.services.interfaces.commons.ICategoriaFindByIdService;
 import lombok.AllArgsConstructor;
 
 @Service
@@ -17,6 +18,8 @@ public class ProductoPatchService implements IProductoPatchService {
     private final IProductoFindByIdService productoFindByIdService;
 
     private final IProductoRepository productoRepository;
+    
+    private final ICategoriaFindByIdService categoriaFindByIdService;
 
     @Override
     public ProductoResponseDto patch(Long id, ProductoUpdateRequestDto dto) {
@@ -24,7 +27,8 @@ public class ProductoPatchService implements IProductoPatchService {
             productoRepository.save(
                 ProductoMapper.toPatchEntity(
                     dto, 
-                    productoFindByIdService.execute(id)
+                    productoFindByIdService.execute(id),
+                    categoriaFindByIdService.execute(dto.getCategoriaId())
                 ))
             );
     }
